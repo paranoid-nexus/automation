@@ -166,8 +166,8 @@ def sync_repo(repo_cfg, caf_url, new_rev, workdir, push_token, new_tag):
         run(["git", "clone", "-b", branch, push_url, local_path])
         run(["git", "remote", "add", "caf", caf_url], cwd=local_path)
         run(["git", "fetch", "caf", new_rev], cwd=local_path)
-        run(["git", "config", "user.email", "paranoid-nexus@users.noreply.github.com"], cwd=local_path)
-        run(["git", "config", "user.name", "paranoid-nexus"], cwd=local_path)
+        run(["git", "config", "user.email", "367664458+ParanoidNexusOSS@users.noreply.github.com"], cwd=local_path)
+        run(["git", "config", "user.name", "ParanoidNexusOSS"], cwd=local_path)
 
         before_sha = run(["git", "rev-parse", "HEAD"], cwd=local_path).stdout.strip()
 
