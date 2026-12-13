@@ -224,7 +224,7 @@ def write_summary(results, old_tag, new_tag):
     }
 
     lines = [
-        f"## CAF Sync: `{old_tag}` -> `{new_tag}`\n",
+        f"## CAF Sync: `{old_tag or 'n/a'}` -> `{new_tag}`\n",
         f"**Total:** {len(results)} | "
         f"**Merged:** {len(grouped['merged'])} | "
         f"**Conflicts (Aborted):** {len(grouped['conflict'])} | "
@@ -299,7 +299,7 @@ def write_summary(results, old_tag, new_tag):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--old-tag", required=True)
+    ap.add_argument("--old-tag", default="", help="Optional. Without it every repo is cloned and merged")
     ap.add_argument("--new-tag", required=True)
     ap.add_argument("--branch", required=True, help="Branch on your forks to merge into, e.g. 17")
     ap.add_argument("--manifest", default=None, help="Local manifest file to use instead of fetching from --manifest-repo")
@@ -315,9 +315,11 @@ def main():
 
     os.makedirs(args.workdir, exist_ok=True)
 
-    old_dir = fetch_manifest(args.caf_manifest_url, args.old_tag, args.workdir)
     new_dir = fetch_manifest(args.caf_manifest_url, args.new_tag, args.workdir)
-    old_projects, _ = parse_manifest(old_dir, f"{args.old_tag}.xml")
+    old_projects = {}
+    if args.old_tag:
+        old_dir = fetch_manifest(args.caf_manifest_url, args.old_tag, args.workdir)
+        old_projects, _ = parse_manifest(old_dir, f"{args.old_tag}.xml")
     new_projects, new_remotes = parse_manifest(new_dir, f"{args.new_tag}.xml")
 
     manifest_path = get_manifest_path(args, args.workdir)
